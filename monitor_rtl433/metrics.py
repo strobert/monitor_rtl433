@@ -48,7 +48,7 @@ class Metric(object):
             s += '{' + ",".join(["%s=\"%s\"" % (k,v) for k,v in self.labels.items()]) + '}'
         s += " " + str(self.value)
         if self.timestamp is not None:
-            self += " " + str(self.timestamp)
+            s += " " + str(self.timestamp)
         s += "\n"
         return s
 
