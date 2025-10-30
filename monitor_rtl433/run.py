@@ -6,17 +6,19 @@ import threading
 import time
 import os
 
-def run(metric_descriptions=None, metric_filters=None):
+def run(metric_descriptions=None, metric_filters=None, extra_rtl_args=None):
     if metric_descriptions is None:
         metric_descriptions = []
     if metric_filters is None:
         metric_filters = []
+    if extra_rtl_args is None:
+        extra_rtl_args = ''
     
     db = SensorDatabase()
 
     metric_maker = MetricMaker(metric_descriptions, metric_filters)
 
-    receiver = rtl433()
+    receiver = rtl433(extra_rtl_args)
     receiver.open()
     
     error_event = threading.Event()

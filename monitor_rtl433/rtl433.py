@@ -2,11 +2,14 @@ import json
 import subprocess
 
 class rtl433(object):
-    def __init__(self):
+    def __init__(self, extra_rtl_args=None):
+        if extra_rtl_args is None:
+            extra_rtl_args = ''
         self.process = None
+        self.extra_rtl_args = extra_rtl_args
     
     def open(self):
-        self.process = subprocess.Popen(['rtl_433 -R 41 -F json'], shell=True, stderr=None, stdout=subprocess.PIPE)
+        self.process = subprocess.Popen([f'rtl_433 -F json {self.extra_rtl_args}'], shell=True, stderr=None, stdout=subprocess.PIPE)
 
     def get_message(self, timeout=30):
         """Wait for a message from the radio
