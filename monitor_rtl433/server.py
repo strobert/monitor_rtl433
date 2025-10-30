@@ -1,14 +1,17 @@
 import flask
 import json
-from flask_table import Table, Col
+from markupsafe import Markup
 import pprint
 
-# Declare your table
-class SensorTable(Table):
-    model = Col('Model')
-    id = Col('SensorId')
-    time = Col('Timestamp')
-    json = Col('JSON data')
+# Remove the import for Flask-Table
+# from flask_table import Table, Col
+
+# The table class is no longer needed
+# class SensorTable(Table):
+#     model = Col('Model')
+#     id = Col('SensorId')
+#     time = Col('Timestamp')
+#     json = Col('JSON data')
 
 def raw_sensor_string(sensor):
     s = ""
@@ -32,16 +35,17 @@ def create_app(sensor_db, metric_maker):
 
     @app.route("/sensors")
     def sensors():
+        # The data preparation is slightly changed to include the HTML string directly.
         items = [
             {
                 'model': s['model'],
                 'id': s.get('id', 'N/A'),
                 'time': s['time'],
-                'json': flask.Markup(raw_sensor_string(s)),
-            } 
+                'json': Markup(raw_sensor_string(s)),
+            }
             for s in sensor_db.all()
         ]
         items = sorted(items, key=lambda x: x['time'], reverse=True)
-        table = SensorTable(items)
-        return flask.render_template('sensors.html', sensor_table=table)
+        # Instead of creating a `SensorTable` object, pass the list directly.
+        return flask.render_template('sensors.html', sensor_items=items)
     return app

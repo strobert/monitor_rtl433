@@ -3,5 +3,24 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <section class="content">
   <h1>All Sensors</h1>
-  {{sensor_table}}
+    <table border="1">
+      <thead>
+          <tr>
+              <th>Model</th>
+              <th>SensorId</th>
+              <th>Timestamp</th>
+              <th>JSON data</th>
+          </tr>
+      </thead>
+      <tbody>
+          {% for item in sensor_items %}
+          <tr>
+              <td>{{ item.model }}</td>
+              <td>{{ item.id }}</td>
+              <td>{{ item.time }}</td>
+              <td>{{ item.json }}</td>
+          </tr>
+          {% endfor %}
+      </tbody>
+  </table>
 </section>
