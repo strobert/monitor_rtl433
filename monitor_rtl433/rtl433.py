@@ -6,7 +6,7 @@ class rtl433(object):
         self.process = None
     
     def open(self):
-        self.process = subprocess.Popen(['rtl_433 -F json'], shell=True, stderr=None, stdout=subprocess.PIPE)
+        self.process = subprocess.Popen(['rtl_433 -R 41 -F json'], shell=True, stderr=None, stdout=subprocess.PIPE)
 
     def get_message(self, timeout=30):
         """Wait for a message from the radio
